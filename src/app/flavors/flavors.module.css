@@ -1,0 +1,133 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  padding-top: 70px;
+}
+
+.main {
+  flex: 1;
+}
+
+.header {
+  text-align: center;
+  padding: 60px 0 40px;
+  background: radial-gradient(circle at 50% 100%, rgba(22, 163, 74, 0.05), transparent 60%);
+}
+
+.title {
+  font-family: var(--font-headings);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 12px;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 12px auto 0;
+}
+
+.filterRow {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: var(--transition-bounce);
+}
+
+.filterBtn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  transform: translateY(-1.5px);
+}
+
+.activeFilterBtn {
+  background: var(--primary);
+  color: var(--text-white) !important;
+  border-color: var(--primary) !important;
+  box-shadow: var(--shadow-glow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 80px;
+}
+
+/* Callout */
+.callout {
+  background: var(--bg-secondary);
+  border: 1px solid var(--primary-light);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.callout::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: -60px;
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-full);
+  background: var(--primary-glow);
+}
+
+.calloutTitle {
+  font-family: var(--font-headings);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.calloutDesc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .callout {
+    padding: 28px;
+  }
+}

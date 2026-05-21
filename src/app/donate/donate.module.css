@@ -1,0 +1,532 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  padding-top: 70px;
+}
+
+.main {
+  flex: 1;
+  padding: 60px 0 100px;
+}
+
+.header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.title {
+  font-family: var(--font-headings);
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ============================
+   Campaign Progress Dashboard (Team Trees Style)
+   ============================ */
+.progressDashboard {
+  background: var(--bg-card);
+  border: 1.5px solid rgba(22, 163, 74, 0.15);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboardBadge {
+  align-self: flex-start;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+}
+
+.dashboardStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.dashboardStatCard {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: var(--transition-smooth);
+}
+
+.dashboardStatCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboardStatIcon {
+  font-size: 28px;
+}
+
+.dashboardStatInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dashboardStatVal {
+  font-family: var(--font-headings);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.dashboardStatLabel {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.progressSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progressBarWrapper {
+  height: 24px;
+  background: #e2e8f0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #22c55e 50%, var(--accent-orange) 100%);
+  border-radius: var(--radius-full);
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progressBarGlow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 12px #ffffff;
+  filter: blur(2px);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.progressBarBubbles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.15) 24%, transparent 24%);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  animation: wave 15s linear infinite;
+  opacity: 0.7;
+}
+
+.progressFooter {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.progressAlert {
+  font-weight: 600;
+  color: var(--primary-hover);
+}
+
+.progressRemaining {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.formTitle {
+  font-family: var(--font-headings);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+/* Step 1: Select Flavor */
+.stepBox {
+  margin-bottom: 30px;
+}
+
+.stepTitle {
+  font-family: var(--font-headings);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepNumber {
+  background: var(--primary-light);
+  color: var(--primary);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.flavorSwatches {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.swatchBtn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: var(--transition-smooth);
+}
+
+.swatchBtn:hover {
+  transform: translateY(-1px);
+}
+
+/* Step 2: Choose Quantity */
+.qtyPresets {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.qtyBtn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: var(--transition-bounce);
+}
+
+.qtyBtn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  transform: scale(1.02);
+}
+
+.activeQtyBtn {
+  background: var(--primary);
+  color: var(--text-white) !important;
+  border-color: var(--primary) !important;
+  box-shadow: var(--shadow-glow);
+}
+
+/* Stacking Bottles Visual */
+.visualContainer {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.bottleVisual {
+  font-size: 24px;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Form Fields */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  transition: var(--transition-smooth);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  transition: var(--transition-smooth);
+  min-height: 80px;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.checkboxGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.checkboxLabel {
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.priceBlock {
+  background: var(--bg-secondary);
+  border: 1px solid var(--primary-light);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.priceLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.priceVal {
+  font-family: var(--font-headings);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.submitBtn {
+  width: 100%;
+  background: var(--accent-orange);
+  color: var(--text-white);
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 0;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+
+.submitBtn:hover {
+  background: #ea580c;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.3);
+}
+
+/* Success Card */
+.successCard {
+  background: var(--bg-card);
+  border: 1px solid var(--primary-light);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  text-align: center;
+  max-width: 600px;
+  margin: 40px auto;
+  box-shadow: var(--shadow-lg);
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.successIcon {
+  font-size: 60px;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.successTitle {
+  font-family: var(--font-headings);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.successDesc {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.paymentBox {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.qrPlaceholder {
+  width: 140px;
+  height: 140px;
+  background: white;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 700;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.upiId {
+  font-family: monospace;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background: var(--border-light);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.doneBtn {
+  background: var(--primary);
+  color: var(--text-white);
+  font-family: var(--font-headings);
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.doneBtn:hover {
+  background: var(--primary-hover);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboardStatsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboardStatsGrid {
+    grid-template-columns: 1fr;
+  }
+  .progressDashboard {
+    padding: 20px;
+  }
+  .progressFooter {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

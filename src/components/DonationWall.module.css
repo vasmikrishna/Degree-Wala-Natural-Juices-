@@ -1,0 +1,258 @@
+.wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-secondary);
+}
+
+.tabBtn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-bounce);
+}
+
+.tabBtn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.activeTab {
+  background: var(--bg-card) !important;
+  color: var(--primary) !important;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(22, 163, 74, 0.15);
+}
+
+.pulse {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-red);
+  background: var(--accent-red-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.pulse::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent-red);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.feedContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.scrollList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Base card styling */
+.card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  background: var(--bg-primary);
+  transition: var(--transition-smooth);
+  animation: scaleIn 0.4s ease forwards;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Rank Emojis and Badges */
+.rankBadge {
+  font-family: var(--font-headings);
+  font-size: 16px;
+  font-weight: 800;
+  margin-right: 4px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+}
+
+/* Premium Leaderboard Highlights */
+.goldCard {
+  background: linear-gradient(135deg, #fefce8 0%, var(--bg-card) 100%);
+  border: 1.5px solid var(--accent-yellow);
+  box-shadow: 0 4px 15px rgba(234, 179, 8, 0.1);
+}
+
+.silverCard {
+  background: linear-gradient(135deg, #f8fafc 0%, var(--bg-card) 100%);
+  border: 1.5px solid var(--text-muted);
+  box-shadow: 0 4px 15px rgba(148, 163, 184, 0.08);
+}
+
+.bronzeCard {
+  background: linear-gradient(135deg, #fff7ed 0%, var(--bg-card) 100%);
+  border: 1.5px solid var(--accent-orange);
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.08);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: var(--font-headings);
+  border: 1px solid var(--primary-glow);
+}
+
+.topAvatar {
+  border-width: 2px;
+}
+
+.goldCard .avatar {
+  background: var(--accent-yellow);
+  color: var(--text-primary);
+  border-color: #ca8a04;
+}
+
+.donorInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.donorTitleBadge {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 1px 6px;
+  background: var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.goldCard .donorTitleBadge {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.quantityBadge {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-headings);
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.15);
+}
+
+.goldCard .quantityBadge {
+  background: var(--accent-yellow);
+  color: #854d0e;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 36px;
+}
+
+.message {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.flavorMeta {
+  color: var(--text-muted);
+}
+
+.flavorName {
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.time {
+  font-weight: 600;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
